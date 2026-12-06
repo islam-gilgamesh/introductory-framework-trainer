@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدرب كتابة الإطار التمهيدي لمشروع التخرج | إسلام لطفي</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0e0e10;
+      --surface-elevated: #16161a;
+      --border: #26262b;
+      --border-focus: #3f3f46;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+      --radius: 14px;
+      --radius-sm: 9px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .header-titles h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-titles h1::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .header-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .signature-badge {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 12px rgba(225, 29, 72, 0.08);
+    }
+
+    @media (max-width: 600px) {
+      .header-subtitle {
+        display: none;
+      }
+      .header-titles h1 {
+        font-size: 1.02rem;
+      }
+      .signature-badge {
+        padding: 4px 10px;
+        font-size: 0.82rem;
+      }
+    }
+
+    /* Main Container */
+    main {
+      max-width: 980px;
+      width: 100%;
+      margin: 26px auto;
+      padding: 0 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: #323238;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .score-pill {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
+    .score-pill.good {
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--green);
+    }
+
+    .score-pill.mid {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--amber);
+    }
+
+    .score-pill.low {
+      background: var(--accent-soft);
+      border-color: rgba(225, 29, 72, 0.4);
+      color: var(--accent);
+    }
+
+    .hint-box {
+      background: var(--blue-soft);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: #bfdbfe;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .hint-box strong {
+      color: #60a5fa;
+    }
+
+    /* Project Title Selector */
+    .presets-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .presets-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      text-align: right;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--blue);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .preset-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .preset-index {
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .preset-btn.active .preset-index {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: #070709;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      padding: 12px 14px;
+      line-height: 1.7;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: #4b4b53;
+      background: #1f1f24;
+    }
+
+    .btn-blue {
+      border-color: rgba(59, 130, 246, 0.35);
+      background: var(--blue-soft);
+      color: #93c5fd;
+    }
+
+    .btn-blue:hover {
+      background: rgba(59, 130, 246, 0.24);
+      border-color: var(--blue);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-size: 1rem;
+      padding: 13px 22px;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--green);
+      font-size: 0.96rem;
+      padding: 12px 20px;
+      justify-content: center;
+    }
+
+    .btn-success:hover {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: var(--green);
+    }
+
+    .btn-danger {
+      border-color: rgba(225, 29, 72, 0.35);
+      color: #fda4af;
+    }
+
+    .btn-danger:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .word-counter {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #070709;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .word-counter.met {
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    /* Sample Drawer */
+    .sample-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px dashed rgba(59, 130, 246, 0.45);
+      color: #dbeafe;
+      font-size: 0.92rem;
+      white-space: pre-line;
+    }
+
+    .sample-box.open {
+      display: block;
+    }
+
+    .sample-box-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Instant Feedback Box */
+    .feedback-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+    }
+
+    .feedback-box.visible {
+      display: block;
+    }
+
+    .feedback-box.good {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.08);
+      color: #a7f3d0;
+    }
+
+    .feedback-box.mid {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.08);
+      color: #fde68a;
+    }
+
+    .feedback-box.low {
+      border-color: rgba(225, 29, 72, 0.4);
+      background: rgba(225, 29, 72, 0.08);
+      color: #fecdd3;
+    }
+
+    .feedback-list {
+      margin-top: 6px;
+      padding-right: 18px;
+    }
+
+    /* Evaluation Action Bar */
+    .eval-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .eval-bar .btn-primary {
+      flex: 2;
+      min-width: 260px;
+    }
+
+    .eval-bar .btn-success {
+      flex: 1;
+      min-width: 230px;
+    }
+
+    /* Report Card */
+    #reportCard {
+      display: none;
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 30px rgba(225, 29, 72, 0.1);
+    }
+
+    #reportCard.visible {
+      display: block;
+    }
+
+    .report-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .total-score-circle {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      background: var(--surface-elevated);
+      border: 2px solid var(--accent);
+      padding: 14px 22px;
+      border-radius: var(--radius);
+    }
+
+    .total-score-num {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .total-score-max {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .grade-excellent {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .grade-verygood {
+      background: var(--blue-soft);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .grade-acceptable {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .grade-incomplete {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(225, 29, 72, 0.4);
+    }
+
+    .report-summary {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 620px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .breakdown-item {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .breakdown-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #070709;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Toast Notification */
+    #toastMsg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--green);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #toastMsg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 30px;
+    }
+
+    footer span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-titles">
+        <h1>مدرب كتابة الإطار التمهيدي لمشروع التخرج</h1>
+        <p class="header-subtitle">إعداد وتطوير: إسلام لطفي | التدريب العملي والتقييم الأكاديمي الفوري (100 درجة)</p>
+      </div>
+      <div class="signature-badge" aria-label="توقيع المطور">ȊＳᴸǟₘ ℓᵤⱡẜℑ</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- بطاقة اختيار عنوان المشروع -->
+    <section class="card" aria-labelledby="projectSelectHeading">
+      <div class="card-header">
+        <h2 class="card-title" id="projectSelectHeading">
+          <span class="step-num">★</span>
+          اختيار عنوان مشروع التخرج والنماذج الاسترشادية
+        </h2>
+      </div>
+
+      <span class="presets-label">اختر أحد العناوين البحثية المقترحة لتحديث جميع النماذج الاسترشادية تلقائياً، أو اكتب عنوانك الخاص:</span>
+      <div class="presets-grid" id="presetsContainer"></div>
+
+      <div class="input-group">
+        <label for="activeProjectTitle">عنوان المشروع المعتمد حالياً (قابل للتعديل اليدوي):</label>
+        <input type="text" id="activeProjectTitle" value="دراسة استخدام الجولات الافتراضية VR للترويج عن معلم سياحي أو موقع أثري" />
+      </div>
+
+      <div class="btn-actions">
+        <button type="button" class="btn btn-blue" id="fillAllBtn">✨ تعبئة نموذج استرشادي كامل للمقارنة</button>
+        <button type="button" class="btn btn-danger" id="clearAllBtn">🗑️ مسح جميع الحقول</button>
+      </div>
+    </section>
+
+    <!-- حاوية البنود الثمانية -->
+    <div id="sectionsContainer"></div>
+
+    <!-- أزرار التقييم والنسخ -->
+    <div class="eval-bar">
+      <button type="button" class="btn btn-primary" id="evaluateBtn">📊 تقييم الإطار التمهيدي وحساب العلامة من 100</button>
+      <button type="button" class="btn btn-success" id="copyAllBtn">📋 نسخ الإطار التمهيدي كاملاً كملف نصي</button>
+    </div>
+
+    <!-- بطاقة التقرير النهائية -->
+    <section class="card" id="reportCard" aria-live="polite">
+      <div class="card-header">
+        <h2 class="card-title">
+          <span class="step-num">✓</span>
+          تقرير التقييم الأكاديمي للإطار التمهيدي
+        </h2>
+      </div>
+
+      <div class="report-hero">
+        <div class="total-score-circle">
+          <span class="total-score-num" id="totalScoreDisplay">0</span>
+          <span class="total-score-max">/ 100 درجة</span>
+        </div>
+        <div>
+          <span class="grade-badge" id="gradeBadge">غير مكتمل</span>
+          <p class="report-summary" id="reportSummary"></p>
+        </div>
+      </div>
+
+      <div class="breakdown-grid" id="breakdownGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    إعداد وتطوير: إسلام لطفي • <span>ȊＳᴸǟₘ ℓᵤⱡẜℑ</span>
+  </footer>
+
+  <div id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PRESET_PROJECTS = [
+        {
+          title: "دراسة استخدام الجولات الافتراضية VR للترويج عن معلم سياحي أو موقع أثري",
+          samples: {
+            intro: "يشهد القطاع السياحي العالمي تحولاً رقمياً متسارعاً نتيجة توظيف التقنيات الغامرة في التسويق الثقافي والتراثي، حيث برز الواقع الافتراضي كأداة تفاعلية قادرة على تجاوز القيود الجغرافية والزمنية. وتكتسب المواقع الأثرية والمعالم السياحية أهمية خاصة في إبراز الهوية الحضارية وجذب الزوار من مختلف دول العالم. ومن هذا المنطلق، تتجه الدراسات الحديثة نحو استكشاف فاعلية الجولات الافتراضية ثلاثية الأبعاد في تعزيز تجربة السائح الرقمي وتحفيز نيته لزيارة المعلم السياحي على أرض الواقع.",
+            problem: "على الرغم من القيمة التاريخية والحضارية الكبيرة التي تتمتع بها المواقع الأثرية، فإن أساليب الترويج التقليدية المعتمدة على الصور الثابتة والنصوص الوصفية لم تعد كافية لجذب الجيل الرقمي أو نقل التجربة المكانية الواقعية للزائر المحتمل.\n\nوبناءً على ما سبق، تتحدد إشكالية الدراسة في التساؤل الرئيس التالي:\nما أثر استخدام الجولات الافتراضية (VR) في تعزيز الترويج الرقمي وزيادة نية الزيارة لدى الجمهور المستهدف للمعلم السياحي؟\n\nويتفرع عن هذا التساؤل الأسئلة الفرعية الآتية:\n1. ما مستوى جودة التفاعل البصري والمكاني الذي توفره الجولات الافتراضية مقارنة بوسائل الترويج التقليدية؟\n2. هل توجد فروق ذات دلالة إحصائية في اتجاهات الزوار نحو الموقع الأثري تبعاً لتجربة الجولة الافتراضية؟",
+            importance: "أولاً: الأهمية النظرية (العلمية):\nتتمثل في إثراء الأدبيات العربية المتخصصة في مجال التسويق السياحي الرقمي وتطبيقات الواقع الافتراضي في التراث الثقافي، وتقديم إطار مفاهيمي يربط بين جودة التجربة الغامرة والسلوك السياحي.\n\nثانياً: الأهمية العملية (التطبيقية):\nتزويد هيئات السياحة وإدارات المواقع الأثرية بنموذج تطبيقي عملي لتوظيف الجولات الافتراضية بزاوية 360 درجة في الحملات الترويجية، مما يسهم في رفع معدلات الإقبال السياحي وحماية المواقع الهشة عبر الزيارة الافتراضية.",
+            objectives: "يسعى هذا البحث إلى تحقيق الأهداف الآتية:\n1. التعرف على واقع استخدام تقنيات الواقع الافتراضي في الترويج للمعالم السياحية والمواقع الأثرية.\n2. تصميم وتطوير نموذج أولي لجولة افتراضية تفاعلية تحاكي تفاصيل المعلم السياحي المختار.\n3. قياس أثر تجربة الجولة الافتراضية في تحسين الصورة الذهنية للموقع الأثري لدى المستخدمين.\n4. تقديم توصيات عملية لتبني تقنيات الواقع الافتراضي في الخطط التسويقية للقطاع السياحي.",
+            terms: "- الجولات الافتراضية (Virtual Tours): هي بيئة محاكاة رقمية ثلاثية الأبعاد بزاوية 360 درجة تتيح للمستخدم التنقل التفاعلي داخل أرجاء المعلم السياحي واستكشاف تفاصيله عن بُعد.\n- التعريف الإجرائي للجولة الافتراضية: يُقصد بها إجرائياً في هذه الدراسة التطبيق التفاعلي المصمم باستخدام تقنيات التصوير البانورامي والواقع الافتراضي للموقع الأثري محل الدراسة، ويُقاس أثره من خلال استبانة رضا المستخدمين ونية الزيارة.\n- الترويج السياحي الرقمي (التعريف الإجرائي): يُعرف إجرائياً بأنه مجموع الأنشطة الاتصالية والتسويقية المعتمدة على الوسائط التفاعلية الحديثة لإقناع الجمهور المستهدف بقيمة المعلم السياحي وتحفيزهم لزيارته.",
+            limits: "- الحدود الموضوعية: يقتصر البحث على دراسة فاعلية الجولات الافتراضية (VR) كأداة للترويج السياحي الرقمي وقياس أثرها في نية الزيارة.\n- الحدود البشرية: عينة قصدية من المهتمين بالسياحة الثقافية وزوار المنصات السياحية الرقمية.\n- الحدود المكانية (الجغرافية): المعلم السياحي والموقع الأثري المعتمد كنموذج تطبيقي للدراسة.\n- الحدود الزمانية: الفصل الدراسي الثاني من العام الجامعي 2025 / 2026م.",
+            methodology: "يعتمد البحث على المنهج الوصفي التحليلي والمنهج شبه التجريبي لملاءمتهما لطبيعة الدراسة؛ حيث يتم بناء نموذج الجولة الافتراضية وتطبيقه على عينة مكونة من (80) مشاركاً من المهتمين بالسياحة. وتتمثل أدوات جمع البيانات في الاستبانة الإلكترونية لقياس اتجاهات المستخدمين قبل وبعد التجربة، بالإضافة إلى بطاقة ملاحظة لتقييم سهولة الاستخدام والتفاعل البصري.",
+            conclusion: "وفي الختام، نأمل أن يسهم هذا الجهد العلمي المتواضع في فتح آفاق تطبيقية جديدة لتوظيف التقنيات الحديثة في خدمة التراث والسياحة، وأن يمثل إضافة نافعة للباحثين والمهتمين بتطوير المحتوى الرقمي للمعالم الأثرية."
+          }
+        },
+        {
+          title: "تصميم وتطوير نظام مصادقة ثنائية (TOTP) مشفر لحماية تطبيقات الويب والموبايل",
+          samples: {
+            intro: "تشهد تطبيقات الويب والهواتف الذكية توسعاً هائلاً في حجم البيانات الحساسة والمعاملات الرقمية، مما جعلها هدفاً رئيساً لهجمات اختراق الحسابات وسرقة كلمات المرور. ومع تزايد قصور آليات التحقق التقليدية المعتمدة على عامل واحد، برزت المصادقة الثنائية القائمة على كلمات المرور المؤقتة المعتمدة على الوقت (TOTP) كخط دفاع جوهري لتعزيز أمن الهوية الرقمية وحماية خصوصية المستخدمين.",
+            problem: "تُظهر تقارير الأمن السيبراني أن الاعتماد على كلمات المرور التقليدية فقط يعرض حسابات المستخدمين لمخاطر التصيد الاحتيالي وهجمات التخمين، كما تعاني بعض تطبيقات المصادقة من ثغرات في تخزين المفاتيح السرية محلياً.\n\nوبناءً على ذلك، تتلخص إشكالية البحث في التساؤل الرئيس الآتي:\nكيف يمكن تصميم وتطوير نظام مصادقة ثنائية (TOTP) مشفر يجمع بين قوة الحماية السيبرانية وسهولة الاستخدام لتأمين تطبيقات الويب والموبايل؟\n\nويتفرع عن هذا التساؤل الأسئلة الفرعية التالية:\n1. ما الخوارزميات التشفيرية الأنسب لتأمين تخزين ومزامنة المفاتيح السرية (Secret Keys) في نظام TOTP؟\n2. ما مدى كفاءة النظام المقترح من حيث زمن الاستجابة ومقاومة هجمات إعادة الإرسال (Replay Attacks)؟",
+            importance: "أولاً: الأهمية النظرية (العلمية):\nتوضيح الأسس الرياضية والتشفيرية لبروتوكول (RFC 6238) الخاص بالمصادقة المؤقتة المعتمدة على الوقت، وتحليل نماذج التهديد المرتبطة بأنظمة إدارة الهوية والوصول.\n\nثانياً: الأهمية العملية (التطبيقية):\nتوفير وحدة برمجية (API) وتطبيق عملي قابل للتكامل بسهولة مع تطبيقات الويب والموبايل لحماية حسابات المستخدمين من الاختراق دون تعقيد تجربة الاستخدام.",
+            objectives: "يهدف هذا المشروع إلى تحقيق ما يلي:\n1. تحليل الثغرات الأمنية الشائعة في أنظمة تسجيل الدخول التقليدية وتطبيقات المصادقة الحالية.\n2. تصميم معمارية نظام مصادقة ثنائية يعتمد على خوارزمية HMAC-SHA256 وتشفير المفاتيح بمعيار AES-256.\n3. تطوير واجهة برمجية (RESTful API) وتطبيق عملي لتوليد والتحقق من الرموز المؤقتة خلال نافذة زمنية قدرها 30 ثانية.\n4. اختبار أداء النظام وأمانه ضد محاولات الاختراق وقياس زمن التحقق.",
+            terms: "- المصادقة الثنائية (2FA): آلية تحقق أمنية تتطلب تقديم عاملين مستقلين لإثبات هوية المستخدم قبل منحه صلاحية الوصول.\n- التعريف الإجرائي لنظام TOTP المشفر: يُعرف إجرائياً في هذا المشروع بأنه النظام البرمجي المطور لتوليد رموز تحقق رقمية مكونة من 6 خانات تتغير كل 30 ثانية بالاعتماد على الوقت المتزامن ومفتاح سري مشفر محلياً وخادمياً، ويُقاس أداؤه عبر اختبارات الاختراق وزمن الاستجابة.\n- التشفير المتماثل (التعريف الإجرائي): يُقصد به إجرائياً استخدام خوارزمية AES-GCM لتأمين المفاتيح السرية المخزنة في قاعدة البيانات ومنع كشفها.",
+            limits: "- الحدود الموضوعية: يقتصر البحث على تصميم وتطوير نظام مصادقة ثنائية يعتمد على بروتوكول TOTP وتشفير المفاتيح السرية دون التطرق للمصادقة البيومترية.\n- الحدود البشرية: عينة من المطورين والمستخدمين لاختبار قابلية الاستخدام وواجهة التحقق.\n- الحدود المكانية (الجغرافية): بيئة التطوير والاختبار السحابية والمحلية لتطبيقات الويب والموبايل.\n- الحدود الزمانية: العام الجامعي 2025 / 2026م.",
+            methodology: "يتبع البحث المنهج التجريبي التطبيقي ومنهجية هندسة البرمجيات الرشيقة (Agile) لتصميم وتطوير النظام. وتشمل العينة (40) مستخدماً ومختبراً أمنياً لتقييم تجربة الاستخدام، بينما تتمثل أدوات جمع البيانات في أدوات اختبار الاختراق الآلي، وسجلات قياس زمن الاستجابة (Benchmark Logs)، واستبانة قياس رضا المستخدمين.",
+            conclusion: "ختاماً، نرجو أن يقدم هذا النظام المقترح مساهمة عملية متواضعة في تعزيز ثقافة البرمجة الآمنة، وأن يشكل مرجعاً مفيداً للمطورين والطلبة المهتمين بأمن المعلومات وتطبيقات المصادقة الحديثة."
+          }
+        },
+        {
+          title: "أثر استخدام أنظمة الإدارة الإلكترونية في تحسين جودة الخدمات التعليمية والتدريبية",
+          samples: {
+            intro: "فرضت الثورة الرقمية تحولات جذرية على المؤسسات التعليمية والتدريبية، حيث أصبحت أنظمة الإدارة الإلكترونية ركيزة أساسية لتبسيط الإجراءات الإدارية والأكاديمية ورفع كفاءة الأداء المؤسسي. ويسهم التحول من المعاملات الورقية إلى المنصات الإلكترونية المتكاملة في تسريع إنجاز الخدمات المقدمة للطلبة والمتدربين وتحقيق الشفافية والدقة في المعلومات.",
+            problem: "على الرغم من تبني العديد من المؤسسات التعليمية لأنظمة إلكترونية حديثة، لا تزال بعض الخدمات الإدارية والتدريبية تعاني من بطء الاستجابة وضعف التكامل بين الأقسام، مما ينعكس على مستوى رضا المستفيدين.\n\nوبناءً على ذلك، تتحدد إشكالية البحث في التساؤل الرئيس الآتي:\nما أثر استخدام أنظمة الإدارة الإلكترونية في تحسين جودة الخدمات التعليمية والتدريبية المقدمة للمستفيدين؟\n\nويتفرع عن هذا التساؤل الأسئلة الفرعية التالية:\n1. ما مستوى توافر أبعاد الإدارة الإلكترونية (السرعة، الدقة، إتاحة المعلومات) في المؤسسة محل الدراسة؟\n2. ما العلاقة الارتباطية بين كفاءة نظام الإدارة الإلكترونية ومستوى رضا الطلبة والمتدربين؟",
+            importance: "أولاً: الأهمية النظرية (العلمية):\nإبراز العلاقة العلمية بين التحول الإداري الرقمي ومعايير الجودة الشاملة في المؤسسات التعليمية والتدريبية، وإثراء المكتبة العربية بدراسة ميدانية حديثة.\n\nثانياً: الأهمية العملية (التطبيقية):\nتقديم مؤشرات تشخيصية وتوصيات تطويرية لصناع القرار ومديري تقنية المعلومات لتحسين واجهات وتدفقات العمل في أنظمة الإدارة الإلكترونية.",
+            objectives: "يسعى البحث إلى تحقيق الأهداف الآتية:\n1. تشخيص واقع تطبيق أنظمة الإدارة الإلكترونية في المؤسسة التعليمية والتدريبية.\n2. قياس مستوى جودة الخدمات التعليمية والتدريبية من وجهة نظر المستفيدين.\n3. تحديد الأثر الإحصائي لأبعاد الإدارة الإلكترونية في تحسين جودة الخدمة.\n4. اقتراح خطة إجرائية لتذليل معوقات التحول الرقمي الإداري.",
+            terms: "- الإدارة الإلكترونية: توظيف تقنيات المعلومات والاتصالات في تخطيط وتنفيذ ومتابعة العمليات الإدارية إلكترونياً.\n- التعريف الإجرائي لأنظمة الإدارة الإلكترونية: يُقصد بها إجرائياً البوابة الرقمية والأنظمة البرمجية المستخدمة في تسجيل المقررات، وإصدار الوثائق، وإدارة الجداول التدريبية، وتُقاس بالدرجة التي يحصل عليها المستجيب في مقياس الدراسة.\n- جودة الخدمات التعليمية (التعريف الإجرائي): تُعرف إجرائياً بأنها مستوى التطابق بين توقعات الطلبة والمتدربين والأداء الفعلي للخدمات المقدمة لهم، وتُقاس عبر أبعاد الاستجابة والموثوقية والاعتمادية.",
+            limits: "- الحدود الموضوعية: يقتصر البحث على دراسة أثر أنظمة الإدارة الإلكترونية في جودة الخدمات التعليمية والتدريبية.\n- الحدود البشرية: عينة من الطلبة والمتدربين والموظفين الإداريين المستفيدين من النظام.\n- الحدود المكانية (الجغرافية): الكليات والمعاهد التدريبية التابعة للمؤسسة محل التطبيق.\n- الحدود الزمانية: الفصل الدراسي الثاني من العام الجامعي 2025 / 2026م.",
+            methodology: "يستخدم البحث المنهج الوصفي التحليلي لدراسة الظاهرة وتحليل العلاقات بين المتغيرات. وتتكوّن عينة الدراسة من (120) فرداً تم اختيارهم بالطريقة العشوائية الطبقية، وتتمثل أداة جمع البيانات الرئيسة في استبانة محكمة مكونة من محورين لقياس الإدارة الإلكترونية وجودة الخدمات، إضافة إلى المقابلات شبه المقننة.",
+            conclusion: "وفي النهاية، نأمل أن تسهم نتائج وتوصيات هذا البحث المتواضع في دعم جهود التطوير الإداري والتحول الرقمي، وأن تعود بالفائدة على القائمين على إدارة المؤسسات التعليمية والتدريبية."
+          }
+        },
+        {
+          title: "دور السياحة البيئية في تحقيق التنمية المستدامة للمحميات الطبيعية",
+          samples: {
+            intro: "تُعد السياحة البيئية من أسرع أنماط السياحة نمواً على المستوى العالمي، نظراً لجمعها بين الاستمتاع بالموارد الطبيعية والحفاظ على التنوع الحيوي والبيئي. وتمثل المحميات الطبيعية ثروة بيئية واقتصادية مهمة تتطلب إدارة متوازنة تضمن استدامتها للأجيال القادمة مع إشراك المجتمعات المحلية في عوائدها التنموية.",
+            problem: "تواجه العديد من المحميات الطبيعية تحديات متزايدة تتمثل في الضغط البشري غير المنظم ومحدودية الموارد المالية المخصصة لبرامج الصون البيئي، مما يستدعي تفعيل السياحة البيئية المسؤولة كحل مستدام.\n\nوتتبلور إشكالية الدراسة في التساؤل الرئيس الآتي:\nما دور السياحة البيئية في تحقيق أبعاد التنمية المستدامة (البيئية، الاقتصادية، والاجتماعية) داخل المحميات الطبيعية؟\n\nويتفرع عن هذا التساؤل الأسئلة الفرعية التالية:\n1. كيف تسهم أنشطة السياحة البيئية في دعم التمويل الذاتي لبرامج حماية التنوع الحيوي؟\n2. ما أثر مشاركة المجتمع المحلي في إدارة الأنشطة السياحية داخل المحمية؟",
+            importance: "أولاً: الأهمية النظرية (العلمية):\nتعميق الفهم الأكاديمي للعلاقة التكاملية بين السياحة البيئية وأهداف التنمية المستدامة، وتأصيل مفاهيم الإدارة البيئية الرشيدة للمحميات.\n\nثانياً: الأهمية العملية (التطبيقية):\nتقديم إطار عملي لإدارات المحميات الطبيعية والجهات السياحية لتصميم برامج سياحة بيئية صديقة للبيئة توفر فرص عمل للسكان المحليين وتحد من التدهور البيئي.",
+            objectives: "يهدف البحث إلى تحقيق ما يلي:\n1. التعرف على المقومات البيئية والسياحية المتوافرة في المحمية الطبيعية محل الدراسة.\n2. تحليل مساهمة السياحة البيئية في تحقيق الاستدامة البيئية والاقتصادية والاجتماعية.\n3. رصد أبرز التحديات التي تواجه تنمية السياحة البيئية في المحميات الطبيعية.\n4. صياغة توصيات استراتيجية لتعزيز الإدارة المستدامة للمحميات.",
+            terms: "- السياحة البيئية (Ecotourism): السفر المسؤول إلى المناطق الطبيعية الذي يحافظ على البيئة ويحسن رفاهية السكان المحليين.\n- التعريف الإجرائي للسياحة البيئية: يُقصد بها إجرائياً الأنشطة السياحية المنظمة داخل حدود المحمية الطبيعية وفق ضوابط الاستدامة، وتُقاس من خلال مؤشرات الزيارة والالتزام البيئي في أداة الدراسة.\n- التنمية المستدامة للمحميات (التعريف الإجرائي): تُعرف إجرائياً بأنها قدرة إدارة المحمية على تحقيق التوازن بين حماية النظم الإيكولوجية وتوليد منافع اقتصادية واجتماعية مستمرة.",
+            limits: "- الحدود الموضوعية: يقتصر البحث على دراسة دور السياحة البيئية في تحقيق التنمية المستدامة للمحميات الطبيعية.\n- الحدود البشرية: زوار المحمية الطبيعية، والعاملون في إدارتها، وأفراد المجتمع المحلي المحيط بها.\n- الحدود المكانية (الجغرافية): المحمية الطبيعية المختارة كمجال تطبيقي للدراسة.\n- الحدود الزمانية: العام الجامعي 2025 / 2026م.",
+            methodology: "يعتمد البحث على المنهج الوصفي التحليلي ومنهج دراسة الحالة لاستكشاف واقع المحمية الطبيعية. وتشمل عينة الدراسة (90) مفردة من الزوار والمجتمع المحلي والمختصين البيئيين، وتتمثل أدوات جمع البيانات في الاستبانة الميدانية، والمقابلات الشخصية مع مديري المحمية، وقائمة رصد المؤشرات البيئية.",
+            conclusion: "وفي الختام، نرجو أن يمثل هذا البحث لبنة متواضعة في دعم الجهود الوطنية لحماية الطبيعة، وأن يلهم مزيداً من الدراسات التطبيقية الهادفة إلى استدامة مواردنا البيئية."
+          }
+        },
+        {
+          title: "فاعلية استخدام تطبيقات الذكاء الاصطناعي التوليدي في تنمية مهارات التعلم الذاتي لدى طلبة الجامعات",
+          samples: {
+            intro: "أحدثت تطبيقات الذكاء الاصطناعي التوليدي نقلة نوعية في بيئات التعليم العالي، حيث وفرت للطلبة أدوات ذكية قادرة على التلخيص، وتوليد الأمثلة التوضيحية، وتقديم التغذية الراجعة الفورية. ومع تزايد الحاجة إلى إعداد خريجين يمتلكون مهارات التعلم المستمر، أصبح توظيف هذه التطبيقات بوعي أكاديمي عاملاً محورياً في تعزيز استقلالية المتعلم وتنظيمه الذاتي.",
+            problem: "على الرغم من الانتشار الواسع لتطبيقات الذكاء الاصطناعي التوليدي بين طلبة الجامعات، فإن استخدامها غالباً ما يتم بصورة عشوائية تفتقر إلى التوجيه المنهجي، مما قد يؤدي إلى الاعتماد السلبي بدلاً من تنمية مهارات التعلم الذاتي الحقيقية.\n\nومن هنا تتحدد إشكالية البحث في التساؤل الرئيس الآتي:\nما فاعلية استخدام تطبيقات الذكاء الاصطناعي التوليدي الموجه في تنمية مهارات التعلم الذاتي لدى طلبة الجامعات؟\n\nويتفرع عن هذا التساؤل الأسئلة الفرعية التالية:\n1. ما مستوى امتلاك طلبة الجامعات لمهارات التعلم الذاتي (التخطيط، المراقبة الذاتية، التقييم الذاتي)؟\n2. هل توجد فروق ذات دلالة إحصائية في تنمية مهارات التعلم الذاتي تُعزى لطريقة توظيف تطبيقات الذكاء الاصطناعي التوليدي؟",
+            importance: "أولاً: الأهمية النظرية (العلمية):\nإثراء الإطار المعرفي حول دمج تقنيات الذكاء الاصطناعي التوليدي في نظريات التعلم المنظم ذاتياً في التعليم الجامعي.\n\nثانياً: الأهمية العملية (التطبيقية):\nتقديم دليل إرشادي لأعضاء هيئة التدريس والطلبة يوضح استراتيجيات الاستخدام الأخلاقي والفعال لأدوات الذكاء الاصطناعي التوليدي في البحث والتلخيص وبناء خطط الدراسة الذاتية.",
+            objectives: "يسعى البحث إلى تحقيق الأهداف الآتية:\n1. تحديد قائمة بمهارات التعلم الذاتي اللازمة لطلبة الجامعات في العصر الرقمي.\n2. تصميم سيناريوهات تعليمية قائمة على توظيف تطبيقات الذكاء الاصطناعي التوليدي في المذاكرة والبحث.\n3. قياس فاعلية التطبيقات المختارة في تنمية مهارات التعلم الذاتي لدى عينة الدراسة.\n4. وضع ضوابط وتوصيات تربوية لضمان الاستخدام الأكاديمي السليم لهذه التطبيقات.",
+            terms: "- الذكاء الاصطناعي التوليدي (Generative AI): نماذج ذكاء اصطناعي قادرة على إنتاج محتوى نصي أو بصري أو برمجي جديد استجابةً لأوامر المستخدم.\n- التعريف الإجرائي لتطبيقات الذكاء الاصطناعي التوليدي: يُقصد بها إجرائياً الأدوات الذكية المعتمدة على النماذج اللغوية الكبيرة (LLMs) التي يستخدمها الطلبة وفق خطة تدريبية منظمة لتلخيص المحتوى وتوليد أسئلة التقويم الذاتي.\n- مهارات التعلم الذاتي (التعريف الإجرائي): تُعرف إجرائياً بقدرة الطالب الجامعي على تحديد أهدافه التعليمية، واختيار مصادر التعلم، وتقييم تقدمه ذاتياً، وتُقاس بالدرجة الكلية في مقياس مهارات التعلم الذاتي.",
+            limits: "- الحدود الموضوعية: يقتصر البحث على دراسة فاعلية تطبيقات الذكاء الاصطناعي التوليدي النصية في تنمية مهارات التعلم الذاتي.\n- الحدود البشرية: عينة من طلبة المرحلة الجامعية (البكالوريوس).\n- الحدود المكانية (الجغرافية): الكلية الجامعية محل التطبيق الميداني.\n- الحدود الزمانية: الفصل الدراسي الثاني من العام الجامعي 2025 / 2026م.",
+            methodology: "يعتمد البحث على المنهج شبه التجريبي ذي التصميم القبلي والبعدي لمجموعتين (تجريبية وضابطة) للتحقق من فاعلية المتغير المستقل. وتتكوّن العينة من (70) طالباً وطالبة من طلبة الجامعة، وتتمثل أدوات جمع البيانات في مقياس مهارات التعلم الذاتي، ودليل استخدام تطبيقات الذكاء الاصطناعي التوليدي، وبطاقة تقييم الأداء.",
+            conclusion: "وفي الختام، نأمل أن يسهم هذا العمل العلمي المتواضع في ترشيد توظيف تقنيات الذكاء الاصطناعي في التعليم الجامعي، وأن يفتح الباب أمام مبادرات تدريبية تعزز استقلالية الطالب وقدرته على التعلم مدى الحياة."
+          }
+        }
+      ];
+
+      const SECTIONS_CONFIG = [
+        {
+          id: "intro",
+          num: 1,
+          title: "مقدمة البحث",
+          weight: 12,
+          minWords: 25,
+          hint: "تدرّج من الإطار العام للموضوع إلى المجال الخاص لمشروعك، ومهّد لأهمية الظاهرة دون القفز إلى نتائج الدراسة.",
+          placeholder: "اكتب هنا مقدمة البحث متدرجاً من العام إلى الخاص...",
+          evaluate: function (text, wordsCount) {
+            const generalWords = ["يشهد", "تعد", "تُعد", "يعتبر", "يُعتبر", "العالم", "التطور", "الحديثة", "المجال", "القطاع", "التحول"];
+            const specificWords = ["من هذا المنطلق", "لذا", "وبالتالي", "تتجه", "يركز", "يأتي هذا البحث", "تأتي هذه الدراسة", "البحث", "الدراسة", "المشروع"];
+            const hasGeneral = generalWords.some(w => text.includes(w));
+            const hasSpecific = specificWords.some(w => text.includes(w));
+            const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0).length;
+
+            let ratio = 0;
+            const notes = [];
+
+            if (hasGeneral) {
+              ratio += 0.45;
+            } else {
+              notes.push("يُفضّل استهلال المقدمة بسياق عام يمهّد للموضوع (مثل: يشهد مجال...، تُعد تقنيات...).");
+            }
+
+            if (hasSpecific) {
+              ratio += 0.40;
+            } else {
+              notes.push("اربط التمهيد العام بموضوع دراستك الخاص بعبارات ربط واضحة (مثل: ومن هذا المنطلق، لذا يأتي هذا البحث...).");
+            }
+
+            if (wordsCount >= 25 && (paragraphs >= 1 && text.includes("،") || text.includes("."))) {
+              ratio += 0.15;
+            } else {
+              notes.push("احرص على سلامة علامات الترقيم وترابط الجمل في المقدمة.");
+            }
+
+            return { ratio: Math.min(1, ratio), notes };
+          }
+        },
+        {
+          id: "problem",
+          num: 2,
+          title: "إشكالية البحث وتساؤلاته",
+          weight: 16,
+          minWords: 30,
+          hint: "لخّص الفجوة أو المشكلة البحثية أولاً، ثم صُغ تساؤلاً رئيساً وتساؤلات فرعية بصيغة استفهامية تنتهي بـ (؟).",
+          placeholder: "لخّص المشكلة البحثية، ثم اكتب التساؤل الرئيس والتساؤلات الفرعية منتهية بـ (؟)...",
+          evaluate: function (text, wordsCount) {
+            const problemKeywords = ["مشكلة", "إشكالية", "فجوة", "تحديات", "قصور", "ضعف", "تساؤل", "الأسئلة", "التساؤلات", "الرئيس", "الفرعية"];
+            const questionMarks = (text.match(/[؟?]/g) || []).length;
+            const interrogatives = ["ما ", "كيف ", "هل ", "إلى أي مدى", "ما أثر", "ما دور", "ما فاعلية"];
+            const hasInterrogative = interrogatives.some(w => text.includes(w));
+            const hasKeyword = problemKeywords.some(w => text.includes(w));
+
+            let ratio = 0;
+            const notes = [];
+
+            if (hasKeyword) {
+              ratio += 0.35;
+            } else {
+              notes.push("وضّح خلفية المشكلة أو الفجوة البحثية صراحةً قبل طرح الأسئلة.");
+            }
+
+            if (questionMarks >= 2) {
+              ratio += 0.45;
+            } else if (questionMarks === 1) {
+              ratio += 0.25;
+              notes.push("أضفت سؤالاً واحداً فقط؛ يُنصح بصياغة تساؤل رئيس وتساؤلات فرعية (علامتا استفهام ؟ على الأقل).");
+            } else {
+              notes.push("يجب صياغة تساؤل رئيس وتساؤلات فرعية بصيغة استفهامية تنتهي بعلامة الاستفهام (؟).");
+            }
+
+            if (hasInterrogative) {
+              ratio += 0.20;
+            } else {
+              notes.push("استخدم أدوات استفهام بحثية واضحة مثل: (ما أثر...؟، كيف يمكن...؟، ما مدى...؟).");
+            }
+
+            return { ratio: Math.min(1, ratio), notes };
+          }
+        },
+        {
+          id: "importance",
+          num: 3,
+          title: "أهمية البحث",
+          weight: 12,
+          minWords: 20,
+          hint: "قسّم أهمية البحث بوضوح إلى محورين: الأهمية النظرية (العلمية) والأهمية العملية (التطبيقية).",
+          placeholder: "أولاً: الأهمية النظرية (العلمية)...\nثانياً: الأهمية العملية (التطبيقية)...",
+          evaluate: function (text) {
+            const hasTheoretical = text.includes("النظرية") || text.includes("العلمية") || text.includes("المعرفية") || text.includes("الأدبيات");
+            const hasPractical = text.includes("العملية") || text.includes("التطبيقية") || text.includes("الميدانية") || text.includes("المؤسسات");
+
+            let ratio = 0;
+            const notes = [];
+
+            if (hasTheoretical) {
+              ratio += 0.50;
+            } else {
+              notes.push("لم يتم التصريح بـ (الأهمية النظرية / العلمية) وإضافة البحث للمعرفة الأكاديمية.");
+            }
+
+            if (hasPractical) {
+              ratio += 0.50;
+            } else {
+              notes.push("لم يتم التصريح بـ (الأهمية العملية / التطبيقية) والجهات المستفيدة من النتائج.");
+            }
+
+            return { ratio: Math.min(1, ratio), notes };
+          }
+        },
+        {
+          id: "objectives",
+          num: 4,
+          title: "أهداف البحث",
+          weight: 12,
+          minWords: 20,
+          hint: "اكتب الأهداف في نقاط محددة وقابلة للقياس تبدأ بأفعال إجرائية بحثية (التعرف، قياس، تصميم، تحليل، تحديد...).",
+          placeholder: "يسعى البحث إلى تحقيق الأهداف الآتية:\n1. التعرف على...\n2. تصميم وتطوير...\n3. قياس...",
+          evaluate: function (text) {
+            const actionVerbs = ["التعرف", "تحديد", "قياس", "تحليل", "تصميم", "تطوير", "بناء", "اقتراح", "تقييم", "الكشف", "بيان", "استكشاف", "توضيح", "صياغة"];
+            const matchedVerbs = actionVerbs.filter(v => text.includes(v));
+            const lines = text.split(/\n+/).filter(l => l.trim().length > 0);
+            const hasListMarkers = lines.length >= 2 || /([1-4]-|[1-4]\.|•|-)/.test(text);
+
+            let ratio = 0;
+            const notes = [];
+
+            if (matchedVerbs.length >= 2) {
+              ratio += 0.65;
+            } else if (matchedVerbs.length === 1) {
+              ratio += 0.35;
+              notes.push("استخدم أفعالاً إجرائية متعددة لكل هدف (مثل: التعرف، قياس، تحليل، تصميم، اقتراح).");
+            } else {
+              notes.push("ابدأ الأهداف بأفعال بحثية إجرائية قابلة للقياس (مثل: تحديد، قياس، تصميم، تحليل).");
+            }
+
+            if (hasListMarkers) {
+              ratio += 0.35;
+            } else {
+              notes.push("نظّم أهداف البحث في نقاط مرقمة أو منفصلة لتسهيل قراءتها ومطابقتها مع التساؤلات.");
+            }
+
+            return { ratio: Math.min(1, ratio), notes };
+          }
+        },
+        {
+          id: "terms",
+          num: 5,
+          title: "مصطلحات البحث (الإطار المفاهيمي)",
+          weight: 12,
+          minWords: 20,
+          hint: "عرّف المتغيرات والمصطلحات الرئيسة في عنوانك، مع اشتراط التصريح بالتعريف (الإجرائي) لكل مصطلح.",
+          placeholder: "- المصطلح الأول: التعريف الاصطلاحي...\n- التعريف الإجرائي: يُقصد به إجرائياً في هذه الدراسة...",
+          evaluate: function (text) {
+            const hasOperational = text.includes("الإجرائي") || text.includes("إجرائيا") || text.includes("إجرائياً");
+            const hasConceptual = text.includes("الاصطلاحي") || text.includes("اصطلاحا") || text.includes("اصطلاحاً") || text.includes("يُعرف") || text.includes("يعرف") || text.includes("يُقصد") || text.includes("يقصد");
+
+            let ratio = 0;
+            const notes = [];
+
+            if (hasOperational) {
+              ratio += 0.65;
+            } else {
+              notes.push("شرط أساسي: يجب التصريح بـ (التعريف الإجرائي) الذي يوضح كيف يُقاس أو يُطبق المصطلح في بحثك.");
+            }
+
+            if (hasConceptual) {
+              ratio += 0.35;
+            } else {
+              notes.push("أضف صياغة تعريفية واضحة لكل مصطلح رئيس ورد في عنوان المشروع.");
+            }
+
+            return { ratio: Math.min(1, ratio), notes };
+          }
+        },
+        {
+          id: "limits",
+          num: 6,
+          title: "حدود الدراسة (الأقسام الأربعة)",
+          weight: 14,
+          minWords: 20,
+          hint: "يجب تغطية الحدود الأربعة كاملة: الحدود الموضوعية، الحدود البشرية، الحدود المكانية (الجغرافية)، والحدود الزمانية.",
+          placeholder: "- الحدود الموضوعية: ...\n- الحدود البشرية: ...\n- الحدود المكانية: ...\n- الحدود الزمانية: ...",
+          evaluate: function (text) {
+            const hasTopic = text.includes("الموضوعية") || text.includes("موضوعية");
+            const hasHuman = text.includes("البشرية") || text.includes("بشرية");
+            const hasSpatial = text.includes("المكانية") || text.includes("مكانية") || text.includes("الجغرافية") || text.includes("جغرافية");
+            const hasTemporal = text.includes("الزمانية") || text.includes("زمانية") || text.includes("الزمنية") || text.includes("زمنية");
+
+            let found = 0;
+            const missing = [];
+
+            if (hasTopic) found++; else missing.push("الموضوعية");
+            if (hasHuman) found++; else missing.push("البشرية");
+            if (hasSpatial) found++; else missing.push("المكانية/الجغرافية");
+            if (hasTemporal) found++; else missing.push("الزمانية");
+
+            const ratio = found / 4;
+            const notes = [];
+            if (missing.length > 0) {
+              notes.push("الحدود الناقصة: (" + missing.join("، ") + "). يجب ذكر الأقسام الأربعة صراحةً.");
+            }
+
+            return { ratio, notes };
+          }
+        },
+        {
+          id: "methodology",
+          num: 7,
+          title: "منهجية البحث وأدواته",
+          weight: 12,
+          minWords: 18,
+          hint: "حدّد المنهج العلمي المتبع (وصفي تحليلي، تجريبي، دراسة حالة...)، ومجتمع/عينة الدراسة، وأدوات جمع البيانات.",
+          placeholder: "يعتمد البحث على المنهج... وتتكوّن العينة من... وتتمثل أدوات جمع البيانات في...",
+          evaluate: function (text) {
+            const hasMethod = text.includes("المنهج") || text.includes("منهج") || text.includes("الوصفي") || text.includes("التجريبي") || text.includes("التطبيقي") || text.includes("دراسة الحالة");
+            const hasSample = text.includes("العينة") || text.includes("عينة") || text.includes("مجتمع") || text.includes("مشارك") || text.includes("مفردة");
+            const hasTools = text.includes("أدوات") || text.includes("أداة") || text.includes("استبانة") || text.includes("استبيان") || text.includes("مقابلة") || text.includes("ملاحظة") || text.includes("اختبار") || text.includes("بطاقة");
+
+            let ratio = 0;
+            const notes = [];
+
+            if (hasMethod) ratio += 0.35; else notes.push("حدّد المنهج العلمي المتبع (مثل: المنهج الوصفي التحليلي أو التجريبي).");
+            if (hasSample) ratio += 0.30; else notes.push("اذكر مجتمع الدراسة أو حجم العينة المستهدفة.");
+            if (hasTools) ratio += 0.35; else notes.push("بيّن أدوات جمع البيانات المستخدمة (مثل: الاستبانة، المقابلة، الاختبار، بطاقة الملاحظة).");
+
+            return { ratio: Math.min(1, ratio), notes };
+          }
+        },
+        {
+          id: "conclusion",
+          num: 8,
+          title: "الخاتمة الإرادية",
+          weight: 10,
+          minWords: 12,
+          hint: "اختم الإطار التمهيدي بفقرة موجزة بأسلوب علمي متواضع تعبّر عن الأمل في تحقق الفائدة العلمية والتطبيقية.",
+          placeholder: "وفي الختام، نأمل أن يسهم هذا الجهد العلمي المتواضع في...",
+          evaluate: function (text) {
+            const closingWords = ["ختام", "الختام", "ختاماً", "النهاية", "نأمل", "نرجو", "يسهم", "الفائدة", "المتواضع", "توصيات", "إضافة"];
+            const matched = closingWords.filter(w => text.includes(w));
+
+            let ratio = 0;
+            const notes = [];
+
+            if (matched.length >= 2) {
+              ratio = 1;
+            } else if (matched.length === 1) {
+              ratio = 0.6;
+              notes.push("عزّز الطابع الأكاديمي المتواضع للخاتمة (مثل: وفي الختام، نأمل أن يسهم هذا الجهد المتواضع في...).");
+            } else {
+              notes.push("استخدم عبارات ختامية تعبر عن التواضع العلمي والأمل في الفائدة (مثل: وفي الختام، نأمل أن يسهم...).");
+            }
+
+            return { ratio, notes };
+          }
+        }
+      ];
+
+      let selectedPresetIndex = 0;
+      let toastTimer = null;
+
+      const presetsContainer = document.getElementById("presetsContainer");
+      const activeProjectTitleInput = document.getElementById("activeProjectTitle");
+      const sectionsContainer = document.getElementById("sectionsContainer");
+      const fillAllBtn = document.getElementById("fillAllBtn");
+      const clearAllBtn = document.getElementById("clearAllBtn");
+      const evaluateBtn = document.getElementById("evaluateBtn");
+      const copyAllBtn = document.getElementById("copyAllBtn");
+      const reportCard = document.getElementById("reportCard");
+      const totalScoreDisplay = document.getElementById("totalScoreDisplay");
+      const gradeBadge = document.getElementById("gradeBadge");
+      const reportSummary = document.getElementById("reportSummary");
+      const breakdownGrid = document.getElementById("breakdownGrid");
+      const toastMsg = document.getElementById("toastMsg");
+
+      function countWords(str) {
+        const cleaned = str.trim();
+        if (!cleaned) return 0;
+        return cleaned.split(/\s+/).length;
+      }
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toastMsg.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastMsg.classList.remove("show");
+        }, 3200);
+      }
+
+      function renderPresets() {
+        presetsContainer.innerHTML = "";
+        PRESET_PROJECTS.forEach(function (item, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "preset-btn" + (idx === selectedPresetIndex ? " active" : "");
+          btn.innerHTML =
+            '<span class="preset-index">' + (idx + 1) + '</span>' +
+            '<span>' + item.title + '</span>';
+
+          btn.addEventListener("click", function () {
+            selectedPresetIndex = idx;
+            activeProjectTitleInput.value = item.title;
+            updatePresetButtonsUI();
+            updateAllSamplesContent();
+            showToast("تم اختيار العنوان وتحديث النماذج الاسترشادية للبنود الثمانية.");
+          });
+
+          presetsContainer.appendChild(btn);
+        });
+      }
+
+      function updatePresetButtonsUI() {
+        const btns = presetsContainer.querySelectorAll(".preset-btn");
+        btns.forEach(function (b, i) {
+          if (i === selectedPresetIndex) {
+            b.classList.add("active");
+          } else {
+            b.classList.remove("active");
+          }
+        });
+      }
+
+      function getCurrentSamples() {
+        const currentTitle = activeProjectTitleInput.value.trim();
+        const preset = PRESET_PROJECTS[selectedPresetIndex] || PRESET_PROJECTS[0];
+        if (!currentTitle || currentTitle === preset.title) {
+          return preset.samples;
+        }
+        // تكييف ديناميكي ذكي إذا كتب المستخدم عنواناً مخصصاً
+        return {
+          intro: "يشهد المجال الأكاديمي والتطبيقي المرتبط بموضوع (" + currentTitle + ") اهتماماً متزايداً في الآونة الأخيرة، نظراً للتطورات المتسارعة التي تفرض تبني منهجيات وأدوات حديثة لرفع كفاءة الأداء. ومن هذا المنطلق، يأتي هذا البحث ليسلط الضوء على الجوانب العلمية والعملية المرتبطة بالموضوع دون استباق للنتائج.",
+          problem: "على الرغم من الجهود المبذولة في مجال (" + currentTitle + ")، لا تزال هناك فجوة بحثية وتطبيقية تستدعي الدراسة والتحليل المنهجي.\n\nوبناءً على ذلك، تتحدد إشكالية البحث في التساؤل الرئيس الآتي:\nما واقع وآليات تطوير (" + currentTitle + ") لتحقيق أعلى مستويات الفاعلية والجودة؟\n\nويتفرع عن هذا التساؤل الأسئلة الفرعية التالية:\n1. ما أبرز المتطلبات والمعايير اللازمة لتطبيق موضوع الدراسة بنجاح؟\n2. ما أثر تطبيق الحلول المقترحة في تحسين المؤشرات المستهدفة لدى العينة؟",
+          importance: "أولاً: الأهمية النظرية (العلمية):\nإثراء الأدبيات العلمية المتخصصة في موضوع (" + currentTitle + ") وتقديم إطار نظري محدث يربط بين المتغيرات البحثية.\n\nثانياً: الأهمية العملية (التطبيقية):\nتقديم توصيات ونماذج عملية قابلة للتطبيق تفيد المؤسسات والممارسين والمهتمين بمجال الدراسة.",
+          objectives: "يسعى هذا البحث إلى تحقيق الأهداف الآتية:\n1. التعرف على الإطار المفاهيمي والواقع الحالي لموضوع (" + currentTitle + ").\n2. تحليل أبرز التحديات والمتطلبات المرتبطة بمجال الدراسة.\n3. قياس أثر المتغيرات المدروسة وفق المعايير العلمية المعتمدة.\n4. اقتراح توصيات عملية تسهم في تطوير الأداء مستقبلاً.",
+          terms: "- المصطلح الرئيس للدراسة: يشير إلى المفهوم العلمي الأساسي الوارد في عنوان (" + currentTitle + ") وفق الأدبيات المتخصصة.\n- التعريف الإجرائي: يُقصد به إجرائياً في هذه الدراسة الإجراءات والخطوات القابلة للقياس والتطبيق الميداني ضمن حدود هذا المشروع، ويُقاس من خلال أدوات البحث المعتمدة.",
+          limits: "- الحدود الموضوعية: يقتصر البحث على دراسة المحاور الرئيسة لموضوع (" + currentTitle + ").\n- الحدود البشرية: عينة مختارة من المستفيدين والمختصين ذوي الصلة بموضوع الدراسة.\n- الحدود المكانية (الجغرافية): المؤسسة أو البيئة التطبيقية المعتمدة لإجراء الدراسة.\n- الحدود الزمانية: العام الجامعي 2025 / 2026م.",
+          methodology: "يعتمد البحث على المنهج الوصفي التحليلي والمنهج التطبيقي لملاءمتهما لطبيعة الدراسة. وتتكوّن عينة البحث من مجموعة ممثلة من مجتمع الدراسة، بينما تتمثل أدوات جمع البيانات في الاستبانة المحكمة، والمقابلات، وبطاقات الملاحظة والقياس.",
+          conclusion: "وفي الختام، نأمل أن يسهم هذا الجهد العلمي المتواضع في تقديم إضافة نافعة في مجال (" + currentTitle + ")، وأن يمثل منطلقاً لدراسات مستقبلية أكثر عمقاً وشمولاً."
+        };
+      }
+
+      function renderSections() {
+        sectionsContainer.innerHTML = "";
+        const samples = getCurrentSamples();
+
+        SECTIONS_CONFIG.forEach(function (sec) {
+          const card = document.createElement("section");
+          card.className = "card";
+          card.id = "card_" + sec.id;
+
+          card.innerHTML =
+            '<div class="card-header">' +
+              '<h3 class="card-title">' +
+                '<span class="step-num">' + sec.num + '</span>' +
+                sec.title +
+              '</h3>' +
+              '<span class="score-pill" id="badge_' + sec.id + '">0 / ' + sec.weight + ' درجة</span>' +
+            '</div>' +
+            '<div class="hint-box"><strong>إرشاد أكاديمي:</strong> ' + sec.hint + ' (الحد الأدنى المقترح: ' + sec.minWords + ' كلمة)</div>' +
+            '<textarea id="input_' + sec.id + '" placeholder="' + sec.placeholder + '" aria-label="' + sec.title + '"></textarea>' +
+            '<div class="btn-row">' +
+              '<div class="btn-actions">' +
+                '<button type="button" class="btn btn-blue" data-toggle-sample="' + sec.id + '">👁️ عرض نموذج استرشادي</button>' +
+                '<button type="button" class="btn" data-insert-sample="' + sec.id + '">📥 إدراج النموذج في الخانة</button>' +
+              '</div>' +
+              '<span class="word-counter" id="count_' + sec.id + '">0 / ' + sec.minWords + ' كلمة</span>' +
+            '</div>' +
+            '<div class="sample-box" id="sample_' + sec.id + '">' +
+              '<span class="sample-box-title">نموذج استرشادي مقترح لهذا البند:</span>' +
+              '<div class="sample-text" id="sampleText_' + sec.id + '">' + samples[sec.id] + '</div>' +
+            '</div>' +
+            '<div class="feedback-box" id="feedback_' + sec.id + '"></div>';
+
+          sectionsContainer.appendChild(card);
+
+          const textarea = document.getElementById("input_" + sec.id);
+          const counter = document.getElementById("count_" + sec.id);
+
+          textarea.addEventListener("input", function () {
+            updateWordCounter(sec.id, sec.minWords);
+          });
+        });
+
+        // تفويض أحداث أزرار النماذج الاسترشادية
+        sectionsContainer.addEventListener("click", function (e) {
+          const toggleBtn = e.target.closest("[data-toggle-sample]");
+          if (toggleBtn) {
+            const id = toggleBtn.getAttribute("data-toggle-sample");
+            const box = document.getElementById("sample_" + id);
+            const isOpen = box.classList.toggle("open");
+            toggleBtn.textContent = isOpen ? "🙈 إخفاء النموذج الاسترشادي" : "👁️ عرض نموذج استرشادي";
+            return;
+          }
+
+          const insertBtn = e.target.closest("[data-insert-sample]");
+          if (insertBtn) {
+            const id = insertBtn.getAttribute("data-insert-sample");
+            const samplesNow = getCurrentSamples();
+            const textarea = document.getElementById("input_" + id);
+            const secObj = SECTIONS_CONFIG.find(s => s.id === id);
+            textarea.value = samplesNow[id];
+            updateWordCounter(id, secObj.minWords);
+            showToast("تم إدراج النموذج الاسترشادي في خانة (" + secObj.title + ").");
+          }
+        });
+      }
+
+      function updateWordCounter(secId, minWords) {
+        const textarea = document.getElementById("input_" + secId);
+        const counter = document.getElementById("count_" + secId);
+        const words = countWords(textarea.value);
+        counter.textContent = words + " / " + minWords + " كلمة";
+        if (words >= minWords) {
+          counter.classList.add("met");
+        } else {
+          counter.classList.remove("met");
+        }
+      }
+
+      function updateAllSamplesContent() {
+        const samples = getCurrentSamples();
+        SECTIONS_CONFIG.forEach(function (sec) {
+          const el = document.getElementById("sampleText_" + sec.id);
+          if (el) {
+            el.textContent = samples[sec.id];
+          }
+        });
+      }
+
+      activeProjectTitleInput.addEventListener("input", function () {
+        const typed = activeProjectTitleInput.value.trim();
+        const matchIdx = PRESET_PROJECTS.findIndex(p => p.title === typed);
+        selectedPresetIndex = matchIdx;
+        updatePresetButtonsUI();
+        updateAllSamplesContent();
+      });
+
+      fillAllBtn.addEventListener("click", function () {
+        const samples = getCurrentSamples();
+        SECTIONS_CONFIG.forEach(function (sec) {
+          const textarea = document.getElementById("input_" + sec.id);
+          textarea.value = samples[sec.id];
+          updateWordCounter(sec.id, sec.minWords);
+        });
+        showToast("تمت تعبئة جميع البنود الثمانية بالنموذج الاسترشادي الكامل.");
+      });
+
+      clearAllBtn.addEventListener("click", function () {
+        SECTIONS_CONFIG.forEach(function (sec) {
+          const textarea = document.getElementById("input_" + sec.id);
+          textarea.value = "";
+          updateWordCounter(sec.id, sec.minWords);
+
+          const badge = document.getElementById("badge_" + sec.id);
+          badge.textContent = "0 / " + sec.weight + " درجة";
+          badge.className = "score-pill";
+
+          const fb = document.getElementById("feedback_" + sec.id);
+          fb.className = "feedback-box";
+          fb.innerHTML = "";
+        });
+        reportCard.classList.remove("visible");
+        showToast("تم مسح جميع الحقول وإعادة ضبط التقييم.");
+      });
+
+      evaluateBtn.addEventListener("click", function () {
+        let totalEarned = 0;
+        const results = [];
+
+        SECTIONS_CONFIG.forEach(function (sec) {
+          const text = document.getElementById("input_" + sec.id).value.trim();
+          const words = countWords(text);
+
+          // 40% للطول نسبة للحد الأدنى للكلمات
+          const lengthRatio = Math.min(1, words / sec.minWords);
+          const lengthPoints = sec.weight * 0.4 * lengthRatio;
+
+          // 60% للكلمات المفتاحية والشروط البنيوية
+          let structurePoints = 0;
+          let notes = [];
+
+          if (words === 0) {
+            notes.push("هذا البند فارغ حالياً؛ اكتب محتوى البند أو استعن بالنموذج الاسترشادي.");
+          } else {
+            const evalRes = sec.evaluate(text, words);
+            structurePoints = sec.weight * 0.6 * evalRes.ratio;
+            notes = evalRes.notes.slice();
+            if (words < sec.minWords) {
+              notes.unshift("عدد الكلمات الحالي (" + words + ") أقل من الحد الأدنى المقترح (" + sec.minWords + " كلمة).");
+            }
+          }
+
+          const sectionScore = Math.round((lengthPoints + structurePoints) * 10) / 10;
+          totalEarned += sectionScore;
+
+          const percentage = (sectionScore / sec.weight) * 100;
+          let statusClass = "low";
+          if (percentage >= 80) {
+            statusClass = "good";
+          } else if (percentage >= 50) {
+            statusClass = "mid";
+          }
+
+          // تحديث شارة الدرجة في رأس البطاقة
+          const badge = document.getElementById("badge_" + sec.id);
+          badge.textContent = sectionScore + " / " + sec.weight + " درجة";
+          badge.className = "score-pill " + statusClass;
+
+          // تحديث الملاحظات الفورية أسفل الخانة
+          const fb = document.getElementById("feedback_" + sec.id);
+          fb.className = "feedback-box visible " + statusClass;
+
+          if (notes.length === 0) {
+            fb.innerHTML = "<strong>✓ أحسنت!</strong> استوفى هذا البند الطول المطلوب والشروط البنيوية الأكاديمية بدرجة (" + sectionScore + " من " + sec.weight + ").";
+          } else {
+            let listHtml = '<ul class="feedback-list">';
+            notes.forEach(function (n) {
+              listHtml += "<li>" + n + "</li>";
+            });
+            listHtml += "</ul>";
+            fb.innerHTML = "<strong>ملاحظات التحسين (" + sectionScore + " / " + sec.weight + " درجة):</strong>" + listHtml;
+          }
+
+          results.push({
+            title: sec.title,
+            score: sectionScore,
+            weight: sec.weight,
+            percentage: percentage,
+            statusClass: statusClass
+          });
+        });
+
+        const finalScore = Math.min(100, Math.round(totalEarned * 10) / 10);
+        totalScoreDisplay.textContent = finalScore;
+
+        let gradeText = "";
+        let gradeClass = "";
+        let summaryText = "";
+
+        if (finalScore >= 85) {
+          gradeText = "ممتاز";
+          gradeClass = "grade-excellent";
+          summaryText = "أداء أكاديمي متميز! الإطار التمهيدي متكامل البنية، ويغطي العناصر المنهجية الثمانية بدقة ووضوح لغوي وعلمي.";
+        } else if (finalScore >= 70) {
+          gradeText = "جيد جداً";
+          gradeClass = "grade-verygood";
+          summaryText = "إطار تمهيدي جيد جداً ومتماسك؛ راجع الملاحظات البسيطة أسفل البنود ذات اللون العنبري لرفع الدرجة إلى الامتياز.";
+        } else if (finalScore >= 50) {
+          gradeText = "مقبول";
+          gradeClass = "grade-acceptable";
+          summaryText = "البنية الأساسية موجودة، لكن هناك نقص في بعض الشروط البنيوية أو طول الفقرات. راجع التوجيهات التفصيلية لكل بند.";
+        } else {
+          gradeText = "غير مكتمل";
+          gradeClass = "grade-incomplete";
+          summaryText = "الإطار التمهيدي بحاجة إلى استكمال معظم البنود الأساسية واستيفاء الحد الأدنى من الكلمات والشروط المنهجية.";
+        }
+
+        gradeBadge.textContent = "التقدير العام: " + gradeText;
+        gradeBadge.className = "grade-badge " + gradeClass;
+        reportSummary.textContent = summaryText;
+
+        breakdownGrid.innerHTML = "";
+        results.forEach(function (r) {
+          let barColor = "var(--accent)";
+          if (r.statusClass === "good") barColor = "var(--green)";
+          else if (r.statusClass === "mid") barColor = "var(--amber)";
+
+          const item = document.createElement("div");
+          item.className = "breakdown-item";
+          item.innerHTML =
+            '<div class="breakdown-top">' +
+              '<span>' + r.title + '</span>' +
+              '<span>' + r.score + ' / ' + r.weight + '</span>' +
+            '</div>' +
+            '<div class="progress-track">' +
+              '<div class="progress-fill" style="width:' + Math.min(100, r.percentage) + '%; background:' + barColor + ';"></div>' +
+            '</div>';
+          breakdownGrid.appendChild(item);
+        });
+
+        reportCard.classList.add("visible");
+        reportCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        showToast("تم حساب التقييم الأكاديمي: " + finalScore + " / 100 درجة.");
+      });
+
+      copyAllBtn.addEventListener("click", function () {
+        const projectTitle = activeProjectTitleInput.value.trim() || "عنوان مشروع التخرج غير محدد";
+        const lines = [];
+        lines.push("==================================================");
+        lines.push("الإطار التمهيدي لمشروع التخرج");
+        lines.push("عنوان المشروع: " + projectTitle);
+        lines.push("==================================================\n");
+
+        SECTIONS_CONFIG.forEach(function (sec) {
+          const val = document.getElementById("input_" + sec.id).value.trim();
+          lines.push(sec.num + ". " + sec.title + ":");
+          lines.push(val ? val : "[لم يتم إدخال نص في هذا البند بعد]");
+          lines.push("\n--------------------------------------------------\n");
+        });
+
+        lines.push("إعداد وتطوير: إسلام لطفي • ȊＳᴸǟₘ ℓᵤⱡẜℑ");
+        const fullText = lines.join("\n");
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullText).then(function () {
+            showToast("✅ تم نسخ الإطار التمهيدي كاملاً إلى الحافظة بنجاح!");
+          }).catch(function () {
+            fallbackCopy(fullText);
+          });
+        } else {
+          fallbackCopy(fullText);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast("✅ تم نسخ الإطار التمهيدي كاملاً إلى الحافظة بنجاح!");
+        } catch (err) {
+          showToast("⚠️ تعذر النسخ التلقائي، يرجى النسخ يدوياً.");
+        }
+        document.body.removeChild(temp);
+      }
+
+      // التهيئة الأولية
+      renderPresets();
+      renderSections();
+    })();
+  </script>
+</body>
+</html>
